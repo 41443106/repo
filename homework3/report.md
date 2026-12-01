@@ -222,7 +222,16 @@ int main() {
 7. operator++(int): $O(1)$ 
 8. operator==(const ChainIterator<T>& rhs) const: $O(1)$ 直接回傳判斷`current == rhs.current`。
 9. operator!=(const ChainIterator<T>& rhs) const: $O(1)$ 直接回傳判斷`current != rhs.current`。
-10. 
+10. Chain(): $O(1)$ 配置一個 header 節點並指向自己。
+11. Chain(const Chain<T>& other): $O(m)$ 走訪 other 的 m 個節點並逐一 new 複製。
+12. ~Chain(): $O(n)$ 呼叫 clear() 釋放 n 個節點，再加上 delete header。
+13. operator=(const Chain<T>& other): $O(n + m)$ 先 clear() 釋放原本 $n$ 個節點，再複製 other 的 $m$ 個節點。
+14. clear(): $O(n)$ 走訪並 delete 串列中全部 n 個有效節點。
+15. append(const T& d): $O(n)$ 每次需從 header 走到目前尾端再接上新節點。
+16. Begin() 跟 Begin() const: $O(1)$
+17. End() 跟 End() const: $O(1)$
+18. insertTerm(int c, int e)： $O(k)$ 需走訪目前結果串列 k 個節點建立 temp，最後再透過 poly = temp 複製回來。
+19. 
    
 **空間複雜度**：
 1. Term: $O(1)$ 固定佔用 8 個位元組（32位元指標架構下，float 佔 4 bytes、int 佔 4 bytes，不考慮記憶體對齊）。
