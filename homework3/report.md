@@ -4,16 +4,16 @@
 
 ## 解題說明
 
-1. 實作 Polynomial 類別及其抽象資料型別。
-2. 寫出 C++ 函數，用於輸入和輸出多項式。
+1. 實作 Polynomial 類別及其抽象資料型別，並改以含標頭檔的環狀串列表示此多項式。
+2. 依序實作 ChainNode、Chain、ChainIterator 與 Polynomial 類別模板，並完成題目要求的輸入輸出、複製建構子、指派運算子、解構子、加減乘與求值功能。
 
 ### 解題策略
 
-1. 先建立一個類別term，包含coef跟exp。
-2. 建立一個類別Polynomial，使用termArray動態存取數值，capacity記錄陣列容量，terms記錄目前多項式的項數。
-3. 寫出一個函數，可以動態的調整termArray來存取更多的值。
-4. 在寫出需要的功能，像是Add、Mult等等。
-5. Add透過aPos跟bPos，紀錄兩項比較到的位置，如果A的指數較大，就先存取A，相反的B較大，先存B，如果一樣，那就相加。
+1. 先建立一個類別`Term`，包含`coef`、`exp`跟指標`link`。
+2. 建立 `ChainNode<T>` 、`ChainIterator<T>` 與 `Chain<T>`，並使用標頭節點`header`變成環狀串列。
+3. `Begin`代表頭，`End`代表尾，用迭代走訪每個串列。
+4. 以`operator>>` 與 `operator<<` 處理輸入輸出
+5. 使用複製建構子，
 6. Mult透過雙迴圈，可以跑遍整個陣列，類似於分配律，讓每項都乘到。
 7. Eval計算x帶進去之後的值為多少，透過for迴圈不斷的累加。
 8. 寫出一個選單系統，可以方便的選用功能。
