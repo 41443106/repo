@@ -441,6 +441,19 @@ int main() {
 12. ~Chain(): $O(1)$ 使用 curr 與 next 兩個刪除原有數字。
 13. operator=(const Chain& other): $O(m)$ 釋放舊節點後需重新配置 m 個新節點儲存複製資料。
 14. clear(): $O(1)$ 僅使用 curr 與 next 兩個暫存指標走訪並釋放記憶體。
+15. append(const T& d): $O(1)$ 每次宣告 1 new 新節點與使用 1 個走訪指標 last。
+16. Begin() 跟 Begin() const: $O(1)$ 回傳 1 物件。
+17. End() 跟 End() const: $O(1)$ 回傳 1 物件。
+18. insertTerm(int c, int e): $O(k)$ 需建立暫存串列 temp 存放約 k 個節點，再 poly=temp 。
+19. Polynomial(): $O(1)$ 呼叫 `Chain<Term>()`，配置 1 標頭節點空間。
+20. Polynomial(const Polynomial& a): $O(m)$ 呼叫 `Chain<Term>(a.poly)`，配置 m 個節點複製多項式項次。
+21. ~Polynomial(): $O(1)$ 呼叫 `~Chain<Term>()` 釋放原有記憶體。
+22. operator=(const Polynomial& a): $O(m)$ 呼叫 poly = a.poly，需配置 m 個節點儲存複製的多項式。
+23. operator>>(istream& is, Polynomial& x): $O(N.valid)$ 依讀入的係數非零有效項數 N.valid 配置對應數量的串列節點。
+24. operator<<(ostream& os, const Polynomial& x): $O(1)$ 使用計數變數 count 與迭代器走訪輸出，無額外配置節點。
+25. operator+(const Polynomial& b) const: $O(n + m)$ 需建立新多項式物件 res 儲存相加結果，最多包含 n + m 個非零節點。
+26. operator-(const Polynomial& b) const: $O(n + m)$ 需建立新多項式物件 res 儲存相減結果，最多包含 n + m 個非零節點。
+27. operator*(const Polynomial& b) const: $O(n * m)$ 結果多項式 res 與內部暫存串列最多需容納展開後的各乘積項節點。
 
 ## 測試與驗證
 
