@@ -402,7 +402,7 @@ int main() {
 4. operator*() const: $O(1)$ 直接回傳 current->data 。
 5. operator->() const: $O(1)$ 直接回傳 &(current->data)。
 6. operator++(): $O(1)$ 指標往前移一步。
-7. operator++(int): $O(1)$ 
+7. operator++(int): $O(1)$ 指標往前移一步。
 8. operator==(const ChainIterator<T>& rhs) const: $O(1)$ 直接回傳判斷`current == rhs.current`。
 9. operator!=(const ChainIterator<T>& rhs) const: $O(1)$ 直接回傳判斷`current != rhs.current`。
 10. Chain(): $O(1)$ 配置一個 header 節點並指向自己。
@@ -414,17 +414,33 @@ int main() {
 16. Begin() 跟 Begin() const: $O(1)$
 17. End() 跟 End() const: $O(1)$
 18. insertTerm(int c, int e)： $O(k)$ 需走訪目前結果串列 k 個節點建立 temp，最後再透過 poly = temp 複製回來。
-19. 
+19. Polynomial(): $O(1)$ 呼叫 `Chain<Term>`()。
+20. Polynomial(const Polynomial& a): $O(m)$ 呼叫 `Chain<Term>(a.poly)` 複製 m 項。
+21. ~Polynomial(): $O(n)$ 呼叫 `~Chain<Term>()` 釋放 n 個節點與標頭節點。
+22. operator=(const Polynomial& a): $O(n + m)$ 呼叫 poly = a.poly。
+23. operator>>(istream& is, Polynomial& x): $O(n.old + N)$ 其中 n_old 為原本串列項數、N 為輸入項數，先 clear() 舊資料，再讀入 N 項並逐一append。
+24. operator<<(ostream& os, const Polynomial& x): $O(n)$ 走訪串列兩次：第一次算項數，第二次輸出每項 coef 與 exp。
+25. operator+(const Polynomial& b) const: $O(n + m)$ 雙迭代器同步走訪 *this 與 b 各一次，加上剩餘項次走訪。
+26. operator-(const Polynomial& b) const: $O(n + m)$ 與加法相同，同步走訪兩串列各一次。
+27. operator*(const Polynomial& b) const: $O(n * m * k)$ 雙層迴圈共 n * m 次，每次呼叫 insertTerm 需走訪約k個節點並重建結果串列。
+28. Evaluate(float x) const: $O(n * log |exp.max|)$ 或 $O(n)$ 視 std::pow 實作而定，走訪 n 個項次並累加。
+29. main(): $O(nA + nB + Q * C.op)$ nA、n_B 為初始輸入項數，Q 為選單操作次數，C.op 為每次所選功能的時間複雜度。
    
 **空間複雜度**：
-1. Term: $O(1)$ 固定佔用 8 個位元組（32位元指標架構下，float 佔 4 bytes、int 佔 4 bytes，不考慮記憶體對齊）。
-2. Polynomial(): $O(1)$ 固定配置微小的初始記憶體空間。
-3. newTerm(const float theCoef, const int theExp): 平均情況： $O(1)$ ;最差情況： $O(n)$ 擴容時會暫時配置兩倍大小的新記憶體。
-4. Add(const Polynomial &b): $O(n + m)$ 需要建立一個新的多項式物件c來儲存結果，其最多可能包含n + m個非零項。
-5. Mult(const Polynomial &b): $O(n * m)$ 需要額外空間來儲存相乘展開後的各個暫時項以及最終結果多項式。
-6. Eval(double x): $O(1)$ 使用常數級別的額外變數(如f)來累積計算結果。
-7. show(): $O(1)$ 作串流輸出，無額外資料結構開銷。
-8. main: $O(n + m)$ 主程式中宣告了多項式物件 A、B、C、D，其記憶體開銷取決於多項式儲存的項數大小。
+1. Term: $O(1)$ 固定配置 coef、exp 與 link 指標的記憶體空間，不隨資料量增加。
+2. ChainNode(const T& d = T(), ChainNode* l = nullptr): $O(1)$ 單一節點只配置 data 與 link 的空間。
+3. ChainIterator(ChainNode* curr = nullptr, ChainNode* hdr = nullptr): $O(1)$ 配置 current 與 header 記憶體。
+4. operator*() const: $O(1)$ 直接回傳參考。
+5. operator->() const: $O(1)$ 直接回傳指標。
+6. operator++(): $O(1)$ 修改原有指標位置，無使用額外記憶體。
+7. operator++(int): $O(1)$ 建立一份暫存迭代器 temp 回傳，佔用常數空間。
+8. operator==(const ChainIterator& rhs) const: $O(1)$ 回傳布林比較結果。
+9. operator!=(const ChainIterator& rhs) const: $O(1)$ 回傳布林比較結果。
+10. Chain(): $O(1)$ 配置 1 個 header 標頭節點的固定空間。
+11. Chain(const Chain& other): $O(m)$ 需額外配置 m 個新節點來複製 other 的內容。
+12. ~Chain(): $O(1)$ 使用 curr 與 next 兩個刪除原有數字。
+13. operator=(const Chain& other): $O(m)$ 釋放舊節點後需重新配置 m 個新節點儲存複製資料。
+14. clear(): $O(1)$ 僅使用 curr 與 next 兩個暫存指標走訪並釋放記憶體。
 
 ## 測試與驗證
 
