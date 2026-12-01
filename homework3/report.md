@@ -13,9 +13,9 @@
 2. 建立 `ChainNode<T>` 、`ChainIterator<T>` 與 `Chain<T>`，並使用標頭節點`header`變成環狀串列。
 3. `Begin`代表頭，`End`代表尾，用迭代走訪每個串列。
 4. 以`operator>>` 與 `operator<<` 處理輸入輸出
-5. 使用複製建構子，
-6. Mult透過雙迴圈，可以跑遍整個陣列，類似於分配律，讓每項都乘到。
-7. Eval計算x帶進去之後的值為多少，透過for迴圈不斷的累加。
+5. 使用複製建構子、指派運算子和解構子，讓多項式不會用到同個節點。
+6. 加法`operator+`、減法`operator-`與乘法`operator*`，加減法依指數大小同步走訪並合併同類項（係數為 0 則不保留）；乘法將兩多項式各項相乘後插入結果串列並合併同類項。
+7. Eval計算x帶進去之後的值為多少，再相加起來。
 8. 寫出一個選單系統，可以方便的選用功能。
 
 ## 程式實作
@@ -214,13 +214,15 @@ int main() {
 **時間複雜度**：
 
 1. Term: $O(1)$ 不包含任何演算法或迴圈，只有在被建立時配置記憶體。
-2. Polynomial(): $O(1)$ 配置初始容量為2的動態陣列。
-3. newTerm(const float theCoef, const int theExp): 平均情況： $O(1)$ 當陣列容量足夠時直接放入;最差情況： $O(n)$ 當陣列空間滿了需要擴容時，需透過 copy() 將舊陣列的n個元素複製到新陣列中。
-4. Add(const Polynomial &b): $O(n + m)$ 每個項次最多被訪問一次，所以時間與兩多項式的項數總和成正比。
-5. Mult(const Polynomial &b): $O(n*m+(總項數)^2)$  雙層迴圈分別跑遍n項與m項產生n x m個暫時項，每次呼叫 Add 進行合併時，會隨著多項式項數增加而進行額外的陣列搬移。
-6. Eval(double x): $O(n)$ 使用單層迴圈跑遍多項式的 $n$ 個非零項，每次迴圈進行一次 pow() 運算與乘加。
-7. show(): $O(n)$ 需要完整跑遍多項式的 $n$ 個非零項並逐一輸出。
-8. main: $O(numA + numB + 操作次數*對應運算複雜度)$ 主要取決於使用者輸入的項數，以及在 while 迴圈中選擇執行 Add、Mult 或 Eval 的次數。
+2. ChainNode(const T& d = T(), ChainNode<T>* l = nullptr): $O(1)$ 配置 data 與 link 記憶體。
+3. ChainIterator(ChainNode<T>* curr = nullptr, ChainNode<T>* hdr = nullptr): $O(1)$ 配置 current 跟 header 記憶體。
+4. operator*() const: $O(1)$ 直接回傳 current->data 。
+5. operator->() const: $O(1)$ 直接回傳 &(current->data)。
+6. operator++(): $O(1)$ 指標往前移一步。
+7. operator++(int): $O(1)$ 
+8. operator==(const ChainIterator<T>& rhs) const: $O(1)$ 直接回傳判斷`current == rhs.current`。
+9. operator!=(const ChainIterator<T>& rhs) const: $O(1)$ 直接回傳判斷`current != rhs.current`。
+10. 
    
 **空間複雜度**：
 1. Term: $O(1)$ 固定佔用 8 個位元組（32位元指標架構下，float 佔 4 bytes、int 佔 4 bytes，不考慮記憶體對齊）。
