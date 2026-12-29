@@ -336,52 +336,41 @@ int main() {
 2. initEmpty(int r, int c): $O(1)$，配置 1 個 head 節點並將 `rowLink` 與 `colLink` 指回自己。
 3. insertNode(int r, int c, int v): $O(t)$，需分別沿 `rowLink` 與 `colLink` 尋找插入位置並維護排序。
 4. clearNodes(): $O(t)$，沿 rowLink 走訪並 delete 全部 $t$ 個非零節點。
-5. addOrSub(const Matrix& b, int sign): $O((tA + tB) * tres)$，雙指標同步走訪兩矩陣，每次呼叫 `insertNode` 插入結果串列。
+5. addOrSub(const Matrix& b, int sign): $O((tA + tB) * t.res)$，雙指標同步走訪兩矩陣，每次呼叫 `insertNode` 插入結果串列。
 6. Matrix(): $O(1)$，呼叫 initEmpty(0, 0)。
 7. Matrix(const Matrix& a): $O(t^2A)$，走訪 $a$ 的 $tA$ 個節點並逐一呼叫 `insertNode`。
 8. ~Matrix(): $O(t)$，呼叫 clearNodes() 後再 delete `head`。
-9. operator=(const Matrix& a): $O(told + t^2A)$，先清除舊節點再逐一複製 $a$ 的節點。
-10. operator>>(istream& is, Matrix& m): $O(told + n * t)$，先清除舊節點，再讀入 $n$ 筆三元組並呼叫 `insertNode`。
+9. operator=(const Matrix& a): $O(t.old + t^2A)$，先清除舊節點再逐一複製 $a$ 的節點。
+10. operator>>(istream& is, Matrix& m): $O(t.old + n * t)$，先清除舊節點，再讀入 $n$ 筆三元組並呼叫 `insertNode`。
 11. operator<<(ostream& os, const Matrix& m): $O(t)$，走訪串列兩次，一次計算非零項數 count，一次輸出各三元組。
-12. ~Chain(): $O(n)$ 呼叫 clear() 釋放 n 個節點，再加上 delete header。
-13. operator=(const Chain<T>& other): $O(n + m)$ 先 clear() 釋放原本 $n$ 個節點，再複製 other 的 $m$ 個節點。
-14. clear(): $O(n)$ 走訪並 delete 串列中全部 n 個有效節點。
-15. append(const T& d): $O(n)$ 每次需從 header 走到目前尾端再接上新節點。
-16. Begin() 跟 Begin() const: $O(1)$
-17. End() 跟 End() const: $O(1)$
-18. insertTerm(int c, int e)： $O(k)$ 需走訪目前結果串列 k 個節點建立 temp，最後再透過 poly = temp 複製回來。
+12. operator+(const Matrix& b): $O((tA + tB) * t.res)$，呼叫 addOrSub(b, +1)。
+13. operator+(const Matrix& b): $O((tA + tB) * t.res)$，呼叫 addOrSub(b, -1)。
+14. operator*(const Matrix& b): $O(tA * tB * t.res)$，雙層迴圈走訪兩矩陣的非零節點，符合 `p->col` == `q->row` 時呼叫 `insertNode` 累加。
+15. Transpose(): $O(t^2)$，走訪全部 $t$ 個非零節點，交換 (row, col) 後呼叫 `insertNode`。
+16. printDense(): $O(r * c + t)$，以雙層迴圈對應矩陣座標並同步推進指標 p。
+17. printTranspose(): $O(t^2 + r * c)$，呼叫 Transpose() 後再執行 printDense()。
+18. main(): $O(tA^2 + tB^2 + Q * C.op)$，其中 $Q$ 為選單操作次數、C.op 為該次操作之時間複雜度。
    
 **空間複雜度**：
 
-1. Term: $O(1)$ 固定配置 coef、exp 與 link 指標的記憶體空間，不隨資料量增加。
-2. ChainNode(const T& d = T(), ChainNode* l = nullptr): $O(1)$ 單一節點只配置 data 與 link 的空間。
-3. ChainIterator(ChainNode* curr = nullptr, ChainNode* hdr = nullptr): $O(1)$ 配置 current 與 header 記憶體。
-4. operator*() const: $O(1)$ 直接回傳參考。
-5. operator->() const: $O(1)$ 直接回傳指標。
-6. operator++(): $O(1)$ 修改原有指標位置，無使用額外記憶體。
-7. operator++(int): $O(1)$ 建立一份暫存迭代器 temp 回傳，佔用常數空間。
-8. operator==(const ChainIterator& rhs) const: $O(1)$ 回傳布林比較結果。
-9. operator!=(const ChainIterator& rhs) const: $O(1)$ 回傳布林比較結果。
-10. Chain(): $O(1)$ 配置 1 個 header 標頭節點的固定空間。
-11. Chain(const Chain& other): $O(m)$ 需額外配置 m 個新節點來複製 other 的內容。
-12. ~Chain(): $O(1)$ 使用 curr 與 next 兩個刪除原有數字。
-13. operator=(const Chain& other): $O(m)$ 釋放舊節點後需重新配置 m 個新節點儲存複製資料。
-14. clear(): $O(1)$ 僅使用 curr 與 next 兩個暫存指標走訪並釋放記憶體。
-15. append(const T& d): $O(1)$ 每次宣告 1 new 新節點與使用 1 個走訪指標 last。
-16. Begin() 跟 Begin() const: $O(1)$ 回傳 1 物件。
-17. End() 跟 End() const: $O(1)$ 回傳 1 物件。
-18. insertTerm(int c, int e): $O(k)$ 需建立暫存串列 temp 存放約 k 個節點，再 poly=temp 。
-19. Polynomial(): $O(1)$ 呼叫 `Chain<Term>()`，配置 1 標頭節點空間。
-20. Polynomial(const Polynomial& a): $O(m)$ 呼叫 `Chain<Term>(a.poly)`，配置 m 個節點複製多項式項次。
-21. ~Polynomial(): $O(1)$ 呼叫 `~Chain<Term>()` 釋放原有記憶體。
-22. operator=(const Polynomial& a): $O(m)$ 呼叫 poly = a.poly，需配置 m 個節點儲存複製的多項式。
-23. operator>>(istream& is, Polynomial& x): $O(N.valid)$ 依讀入的係數非零有效項數 N.valid 配置對應數量的串列節點。
-24. operator<<(ostream& os, const Polynomial& x): $O(1)$ 使用計數變數 count 與迭代器走訪輸出，無額外配置節點。
-25. operator+(const Polynomial& b) const: $O(n + m)$ 需建立新多項式物件 res 儲存相加結果，最多包含 n + m 個非零節點。
-26. operator-(const Polynomial& b) const: $O(n + m)$ 需建立新多項式物件 res 儲存相減結果，最多包含 n + m 個非零節點。
-27. operator*(const Polynomial& b) const: $O(n * m)$ 多項式 res 與內部暫存串列最多需容納展開後的各乘積項節點。
-28. Evaluate(float x) const: $O(1)$ 使用 sum 變數與迭代器累計計算結果。
-29. main(): $O(nA + nB + S.op)$ 配置初始多項式 p1、p2 的 nA + nB 個節點，以及單次選單操作產生的暫存結果空間 S.op。
+1. MatrixNode: $O(1)$，固定配置節點資料與指標空間。
+2. initEmpty(int r, int c): $O(1)$，配置 1 個 head 節點。
+3. insertNode(int r, int c, int v): $O(1)$，配置 1 個新節點並使用固定數量的走訪指標。
+4. clearNodes(): $O(1)$，僅使用 `cur` 與 `next` 兩個暫存指標釋放節點。
+5. addOrSub(const Matrix& b, int sign): $O(tA + tB)$，建立結果矩陣 `res`，最多容納 tA + tB 個非零節點。
+6. Matrix(): $O(1)$，配置 1 個標頭節點。
+7. Matrix(const Matrix& a): $O(tA)$，配置 tA 個新節點儲存複製內容。
+8. ~Matrix(): $O(1)$，釋放原有節點記憶體。
+9. operator=(const Matrix& a): $O(tA)$，釋放舊空間後配置 tA 個新節點。
+10. operator>>(istream& is, Matrix& m): $O(t.valid)$，依讀入的有效非零筆數。
+11. operator<<(ostream& os, const Matrix& m): $O(1)$，使用 count 與走訪指標 p。
+12. operator+(const Matrix& b): $O(tA + tB)$，回傳新矩陣物件 `res`。
+13. operator-(const Matrix& b): $O(tA + tB)$，回傳新矩陣物件 `res`。
+14. operator*(const Matrix& b): $O(tA * tB)$，結果矩陣 `res` 最多容納展開後的非零乘積項。
+15. Transpose(): $O(t)$，建立並回傳含 $t$ 個節點的轉置矩陣。
+16. printDense(): $O(1)$，使用指標 p 與迴圈變數 i、j。
+17. printTranspose(): $O(t)$，函式內建立暫存轉置矩陣 t 並輸出。
+18. main(): $O(tA + tB + S.op)$，儲存 A、B 兩矩陣以及單次選單運算產生的暫存矩陣空間 S.op。
 
 ## 測試與驗證
 
