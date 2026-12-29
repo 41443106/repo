@@ -5,17 +5,17 @@
 ## 解題說明
 
 1. 實作稀疏矩陣 Matrix 類別，每個節點包含 row、col、value、rowLink、colLink。
-2. 完成題目要求的輸入輸出、加減乘與轉置功能。
+2. 完成題目要求的運算子多載、輸入輸出、加減乘與轉置功能。
 
 ### 解題策略
 
 1. 先建立一個類別`MatrixNode`，包含`row`、`col`、`value`跟指標`rowlink`、`collink`。
-2. 建立 `ChainNode<T>` 、`ChainIterator<T>` 與 `Chain<T>`，並使用標頭節點`header`變成環狀串列。
-3. `Begin`代表頭，`End`代表尾，用迭代走訪每個串列。
-4. 以`operator>>` 與 `operator<<` 處理輸入輸出
-5. 使用複製建構子、指派運算子和解構子，讓多項式不會用到同個節點。
-6. 加法`operator+`、減法`operator-`與乘法`operator*`，加減法依指數大小同步走訪並合併同類項（係數為 0 則不保留）；乘法將兩多項式各項相乘後插入結果串列並合併同類項。
-7. Eval計算x帶進去之後的值為多少，再相加起來。
+2. 建立 `Matrix`類別，使用標頭節點`head`紀錄(row,col)，並分別以rowlink串接列、以collink串接行。
+3. 建立 `insertNode`，在插入新節點時同步維護列串列與行串列，若已存在則插入至下個位置。
+4. 以`operator>>` 與 `operator<<` 處理輸入輸出。
+5. 使用複製建構子、指派運算子和解構子，讓矩陣不會用到同個節點。
+6. 加法`operator+`、減法`operator-`與乘法`operator*`，依矩陣對應位置互相加減乘。
+7. 轉置 `Transpose` 交換節點 row 與 col。
 8. 寫出一個選單系統，可以方便的選用功能。
 
 ## 程式實作
