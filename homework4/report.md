@@ -1,11 +1,11 @@
 # 41443106
 
-作業三
+作業四
 
 ## 解題說明
 
-1. 實作 Polynomial 類別及其抽象資料型別，並改以含標頭檔的環狀串列表示此多項式。
-2. 依序實作 ChainNode、Chain、ChainIterator 與 Polynomial 類別模板，並完成題目要求的輸入輸出、複製建構子、指派運算子、解構子、加減乘與求值功能。
+1. 實作稀疏矩陣 Matrix 類別，每個節點包含 row、col、value、rowLink、colLink。
+2. 完成題目要求的輸入輸出、加減乘與轉置功能。
 
 ### 解題策略
 
