@@ -9,7 +9,7 @@
 
 ### 解題策略
 
-1. 先建立一個類別`Term`，包含`coef`、`exp`跟指標`link`。
+1. 先建立一個類別`MatrixNode`，包含`row`、`col`、`value`跟指標`rowlink`、`collink`。
 2. 建立 `ChainNode<T>` 、`ChainIterator<T>` 與 `Chain<T>`，並使用標頭節點`header`變成環狀串列。
 3. `Begin`代表頭，`End`代表尾，用迭代走訪每個串列。
 4. 以`operator>>` 與 `operator<<` 處理輸入輸出
